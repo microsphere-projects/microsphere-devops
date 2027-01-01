@@ -17,7 +17,6 @@
 package io.microsphere.spring.boot.configuration.metadata;
 
 import io.microsphere.logging.Logger;
-import io.microsphere.logging.LoggerFactory;
 import org.springframework.boot.configurationprocessor.metadata.ConfigurationMetadata;
 import org.springframework.boot.configurationprocessor.metadata.JsonMarshaller;
 import org.springframework.core.io.Resource;
@@ -32,6 +31,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import static com.alibaba.nacos.common.utils.ClassUtils.getDefaultClassLoader;
+import static io.microsphere.logging.LoggerFactory.getLogger;
 import static io.microsphere.text.FormatUtils.format;
 import static io.microsphere.util.StringUtils.replace;
 import static org.springframework.core.io.support.ResourcePatternResolver.CLASSPATH_ALL_URL_PREFIX;
@@ -39,13 +39,13 @@ import static org.springframework.core.io.support.ResourcePatternResolver.CLASSP
 /**
  * The Reader of {@link ConfigurationMetadata}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ConfigurationMetadata
  * @since 1.0.0
  */
 public class ConfigurationMetadataReader {
 
-    private static final Logger logger = LoggerFactory.getLogger(ConfigurationMetadataReader.class);
+    private static final Logger logger = getLogger(ConfigurationMetadataReader.class);
 
     private static final String METADATA_RESOURCE_NAME = "spring-configuration-metadata.json";
 
@@ -153,7 +153,7 @@ public class ConfigurationMetadataReader {
         try {
             metadataResources = this.resourcePatternResolver.getResources(metadataResourcePatternPath);
         } catch (IOException e) {
-            String message = format("The Configuration Metadata resources[pattern : {}] can't be read", metadataResourcePatternPath);
+            String message = format("The Configuration Metadata resources[pattern: {}] can't be read", metadataResourcePatternPath);
             throw new RuntimeException(message, e);
         }
         return metadataResources;

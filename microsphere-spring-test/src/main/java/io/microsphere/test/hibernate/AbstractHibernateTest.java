@@ -17,12 +17,12 @@
 package io.microsphere.test.hibernate;
 
 import io.microsphere.logging.Logger;
-import io.microsphere.logging.LoggerFactory;
 import org.hibernate.Hibernate;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 import org.junit.jupiter.api.BeforeEach;
 
+import static io.microsphere.logging.LoggerFactory.getLogger;
 import static org.hibernate.cfg.JdbcSettings.FORMAT_SQL;
 import static org.hibernate.cfg.JdbcSettings.HIGHLIGHT_SQL;
 import static org.hibernate.cfg.JdbcSettings.PASS;
@@ -34,13 +34,13 @@ import static org.hibernate.cfg.SchemaToolingSettings.HBM2DDL_AUTO;
 /**
  * The abstract test for Hibernate
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Hibernate
  * @since 1.0.0
  */
 public abstract class AbstractHibernateTest {
 
-    protected final Logger logger = LoggerFactory.getLogger(this.getClass());
+    protected final Logger logger = getLogger(this.getClass());
 
     protected SessionFactory sessionFactory;
 

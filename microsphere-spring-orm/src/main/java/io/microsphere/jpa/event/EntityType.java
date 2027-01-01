@@ -16,7 +16,6 @@
  */
 package io.microsphere.jpa.event;
 
-
 import jakarta.persistence.PostLoad;
 import jakarta.persistence.PostPersist;
 import jakarta.persistence.PostRemove;
@@ -28,7 +27,7 @@ import jakarta.persistence.PreUpdate;
 /**
  * The enumeration of entity lifecycle types
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see PostLoad
  * @see PostPersist
  * @see PostRemove
@@ -46,7 +45,7 @@ public enum EntityType {
     POST_LOAD,
 
     /**
-     * @see PostLoad
+     * @see PrePersist
      */
     PRE_PERSIST,
 

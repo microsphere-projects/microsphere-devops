@@ -17,7 +17,6 @@
 package io.microsphere.test.jpa;
 
 import io.microsphere.logging.Logger;
-import io.microsphere.logging.LoggerFactory;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.EntityTransaction;
@@ -26,18 +25,19 @@ import org.junit.jupiter.api.BeforeEach;
 
 import java.util.function.Consumer;
 
+import static io.microsphere.logging.LoggerFactory.getLogger;
 import static jakarta.persistence.Persistence.createEntityManagerFactory;
 
 /**
  * The abstract test for JPA
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Hibernate
  * @since 1.0.0
  */
 public abstract class AbstractPersistenceTest {
 
-    protected final Logger logger = LoggerFactory.getLogger(this.getClass());
+    protected final Logger logger = getLogger(this.getClass());
 
     protected EntityManager entityManager;
 

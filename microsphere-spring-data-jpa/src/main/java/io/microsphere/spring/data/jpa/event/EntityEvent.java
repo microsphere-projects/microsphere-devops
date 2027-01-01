@@ -25,7 +25,7 @@ import java.util.Date;
 /**
  * The Spring {@link ApplicationEvent Event} for JPA Entity Lifecycle
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see EventPublishingEntityListener
  * @since 1.0.0
  */

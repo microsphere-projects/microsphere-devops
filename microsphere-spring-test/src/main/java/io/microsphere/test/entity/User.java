@@ -25,10 +25,12 @@ import jakarta.persistence.Table;
 
 import java.util.Objects;
 
+import static java.util.Objects.hash;
+
 /**
  * User Entity
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Entity
  * @since 1.0.0
  */
@@ -96,7 +98,7 @@ public class User {
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, description);
+        return hash(id, name, description);
     }
 
     @Override

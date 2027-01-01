@@ -19,7 +19,6 @@ package io.microsphere.spring.data.jpa.event;
 import io.microsphere.jpa.event.EntityListener;
 import io.microsphere.jpa.event.EntityType;
 import io.microsphere.logging.Logger;
-import io.microsphere.logging.LoggerFactory;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.SmartInitializingSingleton;
 import org.springframework.context.ApplicationContext;
@@ -31,22 +30,23 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.function.BiConsumer;
 
-import static io.microsphere.spring.util.BeanUtils.getSortedBeans;
-import static io.microsphere.spring.util.SpringFactoriesLoaderUtils.loadFactories;
+import static io.microsphere.logging.LoggerFactory.getLogger;
+import static io.microsphere.spring.beans.BeanUtils.getSortedBeans;
+import static io.microsphere.spring.core.io.support.SpringFactoriesLoaderUtils.loadFactories;
 import static org.springframework.core.ResolvableType.forType;
 import static org.springframework.core.annotation.AnnotationAwareOrderComparator.sort;
 
 /**
  * The {@link ApplicationListener} listens the {@link EntityEvent}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see EntityEvent
  * @since 1.0.0
  */
 public class EntityApplicationListener implements ApplicationListener<EntityEvent>, ApplicationContextAware,
         SmartInitializingSingleton {
 
-    private static final Logger logger = LoggerFactory.getLogger(EntityApplicationListener.class);
+    private static final Logger logger = getLogger(EntityApplicationListener.class);
 
     private final List<EntityListener> entityListeners = new LinkedList<>();
 
@@ -74,7 +74,6 @@ public class EntityApplicationListener implements ApplicationListener<EntityEven
             case POST_REMOVE -> forEach(entity, (e, listener) -> listener.onPostRemove(e));
         }
     }
-
 
     @Override
     public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {

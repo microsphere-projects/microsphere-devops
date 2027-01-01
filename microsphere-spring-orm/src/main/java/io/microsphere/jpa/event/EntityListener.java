@@ -21,7 +21,7 @@ import jakarta.persistence.EntityListeners;
 /**
  * The lifecycle listener of Entity
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see EntityListeners
  * @since 1.0.0
  */

@@ -22,22 +22,24 @@ import jakarta.persistence.EntityListeners;
 import org.springframework.context.event.EventListener;
 
 import java.lang.annotation.Documented;
-import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
+
+import static java.lang.annotation.ElementType.ANNOTATION_TYPE;
+import static java.lang.annotation.ElementType.METHOD;
+import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 /**
  * The event listener annotation for JPA Entities' lifecycle
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see io.microsphere.jpa.event.EntityListener
  * @see EventListener
  * @see EntityListeners
  * @since 1.0.0
  */
-@Target({ElementType.METHOD, ElementType.ANNOTATION_TYPE})
-@Retention(RetentionPolicy.RUNTIME)
+@Target({METHOD, ANNOTATION_TYPE})
+@Retention(RUNTIME)
 @Documented
 @EventListener(classes = EntityEvent.class)
 public @interface EntityListener {

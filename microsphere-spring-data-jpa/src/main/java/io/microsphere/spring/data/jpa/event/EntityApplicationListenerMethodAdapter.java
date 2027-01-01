@@ -18,9 +18,7 @@ package io.microsphere.spring.data.jpa.event;
 
 import io.microsphere.jpa.event.EntityType;
 import io.microsphere.logging.Logger;
-import io.microsphere.logging.LoggerFactory;
 import io.microsphere.spring.data.jpa.annotation.EntityListener;
-import io.microsphere.util.ArrayUtils;
 import org.springframework.context.ApplicationEvent;
 import org.springframework.context.ApplicationListener;
 import org.springframework.context.event.ApplicationListenerMethodAdapter;
@@ -30,7 +28,9 @@ import org.springframework.lang.Nullable;
 import java.lang.reflect.Method;
 import java.lang.reflect.Type;
 
+import static io.microsphere.logging.LoggerFactory.getLogger;
 import static io.microsphere.util.ArrayUtils.EMPTY_OBJECT_ARRAY;
+import static io.microsphere.util.ArrayUtils.of;
 import static org.springframework.core.ResolvableType.forClass;
 import static org.springframework.core.ResolvableType.forType;
 import static org.springframework.core.annotation.AnnotatedElementUtils.findMergedAnnotation;
@@ -38,7 +38,7 @@ import static org.springframework.core.annotation.AnnotatedElementUtils.findMerg
 /**
  * The {@link ApplicationListener} Adapter class for {@link EntityEvent}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see EntityEvent
  * @see EntityListener
  * @see ApplicationListenerMethodAdapter
@@ -46,7 +46,7 @@ import static org.springframework.core.annotation.AnnotatedElementUtils.findMerg
  */
 class EntityApplicationListenerMethodAdapter extends ApplicationListenerMethodAdapter {
 
-    private static final Logger logger = LoggerFactory.getLogger(EntityApplicationListenerMethodAdapter.class);
+    private static final Logger logger = getLogger(EntityApplicationListenerMethodAdapter.class);
 
     private final EntityType[] entityTypes;
 
@@ -93,7 +93,7 @@ class EntityApplicationListenerMethodAdapter extends ApplicationListenerMethodAd
             if (matchesEntityLifecycleType(entityEvent)) {
                 Object entity = resolveEntity(entityEvent, listenerMethod);
                 if (entity != null) {
-                    return ArrayUtils.of(entity);
+                    return of(entity);
                 }
             }
         }
@@ -118,7 +118,6 @@ class EntityApplicationListenerMethodAdapter extends ApplicationListenerMethodAd
         }
         return argument;
     }
-
 
     private boolean matchesEntityLifecycleType(EntityEvent event) {
         EntityType[] entityTypes = this.entityTypes;

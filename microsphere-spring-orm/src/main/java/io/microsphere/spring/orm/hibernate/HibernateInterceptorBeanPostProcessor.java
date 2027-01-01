@@ -18,32 +18,32 @@ package io.microsphere.spring.orm.hibernate;
 
 import io.microsphere.hibernate.CompositeInterceptor;
 import io.microsphere.logging.Logger;
-import io.microsphere.logging.LoggerFactory;
 import io.microsphere.spring.beans.factory.config.GenericBeanPostProcessorAdapter;
 import org.hibernate.Interceptor;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.config.BeanPostProcessor;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
-import org.springframework.core.annotation.AnnotationAwareOrderComparator;
 import org.springframework.orm.hibernate5.LocalSessionFactoryBean;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import static io.microsphere.reflect.FieldUtils.getFieldValue;
-import static io.microsphere.spring.util.BeanFactoryUtils.getBeans;
-import static io.microsphere.spring.util.BeanUtils.getBeanNames;
-import static io.microsphere.spring.util.SpringFactoriesLoaderUtils.loadFactories;
+import static io.microsphere.spring.beans.factory.BeanFactoryUtils.getBeans;
+import static io.microsphere.spring.beans.BeanUtils.getBeanNames;
+import static io.microsphere.spring.core.io.support.SpringFactoriesLoaderUtils.loadFactories;
 import static java.util.Collections.emptyList;
 import static java.util.Collections.singletonList;
+import static io.microsphere.logging.LoggerFactory.getLogger;
+import static org.springframework.core.annotation.AnnotationAwareOrderComparator.sort;
 
 /**
  * The {@link LocalSessionFactoryBean LocalSessionFactoryBean's} {@link BeanPostProcessor} composites all
  * {@link Interceptor Interceptors} from {@link LocalSessionFactoryBean#setEntityInterceptor(Interceptor) the existed},
  * Spring SPI and Spring Beans.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see LocalSessionFactoryBean
  * @see CompositeInterceptor
  * @since 1.0.0
@@ -51,7 +51,7 @@ import static java.util.Collections.singletonList;
 public class HibernateInterceptorBeanPostProcessor extends GenericBeanPostProcessorAdapter<LocalSessionFactoryBean>
         implements ApplicationContextAware {
 
-    private static final Logger logger = LoggerFactory.getLogger(HibernateInterceptorBeanPostProcessor.class);
+    private static final Logger logger = getLogger(HibernateInterceptorBeanPostProcessor.class);
 
     private static final Class<Interceptor> INTERCEPTOR_CLASS = Interceptor.class;
 
@@ -76,7 +76,7 @@ public class HibernateInterceptorBeanPostProcessor extends GenericBeanPostProces
 
         List<Interceptor> allInterceptors = new ArrayList<>(size);
 
-        // Add existed Interceptors from Spring SPI
+        // Add existed Interceptors
         allInterceptors.addAll(existedInterceptors);
 
         // Add all Interceptors from Spring SPI
@@ -91,7 +91,7 @@ public class HibernateInterceptorBeanPostProcessor extends GenericBeanPostProces
             newInterceptor = allInterceptors.get(0);
         } else {
             // Sort all Interceptors
-            AnnotationAwareOrderComparator.sort(allInterceptors);
+            sort(allInterceptors);
             newInterceptor = new CompositeInterceptor(allInterceptors);
         }
 

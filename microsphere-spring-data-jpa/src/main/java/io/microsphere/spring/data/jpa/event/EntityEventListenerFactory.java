@@ -27,7 +27,7 @@ import java.lang.reflect.Method;
 /**
  * The {@link EventListenerFactory} class for {@link EntityListener}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see EventListenerFactory
  * @see EntityListener
  * @see TransactionalEventListenerFactory

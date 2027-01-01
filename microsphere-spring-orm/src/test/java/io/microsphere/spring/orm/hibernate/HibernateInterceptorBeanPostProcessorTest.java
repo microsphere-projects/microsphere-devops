@@ -17,7 +17,6 @@
 package io.microsphere.spring.orm.hibernate;
 
 import io.microsphere.logging.Logger;
-import io.microsphere.logging.LoggerFactory;
 import io.microsphere.test.entity.User;
 import io.microsphere.test.hibernate.MockInterceptor;
 import io.microsphere.test.spring.orm.hibernate.HibernateTestConfiguration;
@@ -31,13 +30,14 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.List;
 
+import static io.microsphere.logging.LoggerFactory.getLogger;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**
  * {@link HibernateInterceptorBeanPostProcessor} Test
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see HibernateInterceptorBeanPostProcessor
  * @since 1.0.0
  */
@@ -49,7 +49,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 })
 public class HibernateInterceptorBeanPostProcessorTest {
 
-    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = getLogger(this.getClass());
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -83,6 +83,4 @@ public class HibernateInterceptorBeanPostProcessorTest {
             assertNull(session.get(User.class, user.getId()));
         });
     }
-
-
 }

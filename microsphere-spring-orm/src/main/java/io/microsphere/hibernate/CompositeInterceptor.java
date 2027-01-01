@@ -24,7 +24,6 @@ import org.hibernate.metamodel.spi.EntityRepresentationStrategy;
 import org.hibernate.type.Type;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
@@ -32,12 +31,13 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
+import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
 
 /**
  * The Composite {@link Interceptor} implementation.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Interceptor
  * @see DelegatingInterceptor
  * @since 1.0.0
@@ -60,7 +60,7 @@ public class CompositeInterceptor implements Interceptor {
     }
 
     public CompositeInterceptor addInterceptors(Interceptor... interceptors) {
-        return addInterceptors(Arrays.asList(interceptors));
+        return addInterceptors(asList(interceptors));
     }
 
     public CompositeInterceptor addInterceptors(Iterable<Interceptor> interceptors) {
@@ -174,7 +174,7 @@ public class CompositeInterceptor implements Interceptor {
                 if (interceptor != null) {
                     T result = function.apply(interceptor);
                     if (result != null) {
-                        results.add(i, result);
+                        results.add(result);
                     }
                 }
             }

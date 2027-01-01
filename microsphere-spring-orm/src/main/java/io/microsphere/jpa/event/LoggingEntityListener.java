@@ -17,7 +17,6 @@
 package io.microsphere.jpa.event;
 
 import io.microsphere.logging.Logger;
-import io.microsphere.logging.LoggerFactory;
 import jakarta.persistence.PostLoad;
 import jakarta.persistence.PostPersist;
 import jakarta.persistence.PostRemove;
@@ -26,49 +25,51 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreRemove;
 import jakarta.persistence.PreUpdate;
 
+import static io.microsphere.logging.LoggerFactory.getLogger;
+
 /**
  * EntityListener for Logging
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class LoggingEntityListener {
 
-    private final Logger logger = LoggerFactory.getLogger(getClass());
+    private final Logger logger = getLogger(getClass());
 
     @PostLoad
     public void onPostLoad(Object entity) {
-        log("@PostLoad : {}", entity);
+        log("@PostLoad: {}", entity);
     }
 
     @PrePersist
     public void onPrePersist(Object entity) {
-        log("@PrePersist : {}", entity);
+        log("@PrePersist: {}", entity);
     }
 
     @PostPersist
     public void onPostPersist(Object entity) {
-        log("@PostPersist : {}", entity);
+        log("@PostPersist: {}", entity);
     }
 
     @PreUpdate
     public void onPreUpdate(Object entity) {
-        log("@PreUpdate : {}", entity);
+        log("@PreUpdate: {}", entity);
     }
 
     @PostUpdate
     public void onPostUpdate(Object entity) {
-        log("@PostUpdate : {}", entity);
+        log("@PostUpdate: {}", entity);
     }
 
     @PreRemove
     public void onPreRemove(Object entity) {
-        log("@PreRemove : {}", entity);
+        log("@PreRemove: {}", entity);
     }
 
     @PostRemove
     public void onPostRemove(Object entity) {
-        log("@PostRemove : {}", entity);
+        log("@PostRemove: {}", entity);
     }
 
     protected void log(String messagePattern, Object... args) {

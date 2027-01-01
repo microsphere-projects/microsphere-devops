@@ -17,7 +17,6 @@
 package io.microsphere.spring.data.jpa.annotation;
 
 import io.microsphere.logging.Logger;
-import io.microsphere.logging.LoggerFactory;
 import io.microsphere.test.entity.User;
 import io.microsphere.test.jpa.event.LoggingEntityListener;
 import io.microsphere.test.spring.orm.hibernate.JpaTestConfiguration;
@@ -34,13 +33,14 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import java.util.function.Consumer;
 
 import static io.microsphere.jpa.event.EntityType.PRE_PERSIST;
+import static io.microsphere.logging.LoggerFactory.getLogger;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**
  * {@link EnableJpaExtension} Test
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see EnableJpaExtension
  * @since 1.0.0
  */
@@ -54,7 +54,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 @EnableJpaExtension
 public class EnableJpaExtensionTest {
 
-    private static final Logger logger = LoggerFactory.getLogger(EnableJpaExtensionTest.class);
+    private static final Logger logger = getLogger(EnableJpaExtensionTest.class);
 
     @Autowired
     private EntityManagerFactory entityManagerFactory;
@@ -78,7 +78,7 @@ public class EnableJpaExtensionTest {
 
         @EntityListener(type = PRE_PERSIST)
         public void onPrePersist(User entity) {
-            logger.info("@EntityListener(type = PRE_PERSIST)", entity);
+            logger.info("@EntityListener(type = PRE_PERSIST): {}", entity);
         }
     }
 

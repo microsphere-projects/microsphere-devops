@@ -21,11 +21,10 @@ import org.springframework.boot.configurationprocessor.metadata.ConfigurationMet
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-
 /**
  * {@link ConfigurationMetadataReader} Test
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ConfigurationMetadataReader
  * @since 1.0.0
  */

@@ -18,7 +18,6 @@ package io.microsphere.spring.data.jpa.event;
 
 import io.microsphere.jpa.event.EntityType;
 import io.microsphere.logging.Logger;
-import io.microsphere.logging.LoggerFactory;
 import jakarta.persistence.EntityListeners;
 import jakarta.persistence.PostLoad;
 import jakarta.persistence.PostPersist;
@@ -29,18 +28,19 @@ import jakarta.persistence.PreRemove;
 import jakarta.persistence.PreUpdate;
 import org.springframework.context.ApplicationEventPublisher;
 
+import static io.microsphere.logging.LoggerFactory.getLogger;
 
 /**
  * The Entity Listener for publishing Spring Event when the annotation {@link EntityListeners} associates with current
  * class.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see EntityListeners
  * @since 1.0.0
  */
 public class EventPublishingEntityListener {
 
-    private final Logger logger = LoggerFactory.getLogger(getClass());
+    private final Logger logger = getLogger(getClass());
 
     private static ApplicationEventPublisher applicationEventPublisher;
 
@@ -66,7 +66,7 @@ public class EventPublishingEntityListener {
 
     @PostUpdate
     public void onPostUpdate(Object entity) {
-        publishEvent(entity, EntityType.POST_LOAD);
+        publishEvent(entity, EntityType.POST_UPDATE);
     }
 
     @PreRemove

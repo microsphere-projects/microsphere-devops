@@ -28,12 +28,12 @@ import org.springframework.context.ApplicationEventPublisherAware;
 import org.springframework.context.annotation.ImportBeanDefinitionRegistrar;
 import org.springframework.core.type.AnnotationMetadata;
 
-import static io.microsphere.spring.util.BeanRegistrar.registerBeanDefinition;
+import static io.microsphere.spring.beans.factory.support.BeanRegistrar.registerBeanDefinition;
 
 /**
  * The {@link BeanDefinition} Registrar for JPA Extension
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see EnableJpaExtension
  * @see BeanCapableImportCandidate
  * @see ImportBeanDefinitionRegistrar

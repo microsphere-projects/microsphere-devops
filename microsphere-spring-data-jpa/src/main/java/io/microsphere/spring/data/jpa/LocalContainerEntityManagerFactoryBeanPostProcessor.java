@@ -26,7 +26,7 @@ import org.springframework.orm.jpa.persistenceunit.PersistenceUnitPostProcessor;
 /**
  * The {@link BeanPostProcessor} for {@link LocalContainerEntityManagerFactoryBean}'s pre-initialization
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see LocalContainerEntityManagerFactoryBean
  * @see GenericBeanPostProcessorAdapter
  * @see BeanPostProcessor

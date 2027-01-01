@@ -29,7 +29,7 @@ import java.util.Iterator;
 /**
  * Delegating {@link Interceptor}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Interceptor
  * @since 1.0.0
  */
@@ -108,6 +108,7 @@ public class DelegatingInterceptor implements Interceptor {
     }
 
     @Deprecated(since = "6.0")
+    @Override
     public void onCollectionUpdate(Object collection, Serializable key) throws CallbackException {
         delegate.onCollectionUpdate(collection, key);
     }
